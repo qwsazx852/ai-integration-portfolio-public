@@ -34,7 +34,7 @@ flowchart LR
  F --> G[候選解與結果分析]
 ```
 
-收錄 16 支既有 MATLAB 函式，依原專案分類保留原始檔名及內容；所有 Git blob 均與原始儲存庫逐份核對一致。部分早期檔案採繁體中文傳統編碼（CP950/Big5），GitHub 的網頁預覽可能出現亂碼，使用對應編碼的編輯器即可閱讀。
+收錄 16 支既有 MATLAB 函式，依原專案分類保留檔名及程式內容。部分早期檔案採繁體中文傳統編碼（CP950/Big5），此處提供便於閱讀的文字版本；原始位元組與完整歷史目錄請以[原個人研究儲存庫](https://github.com/qwsazx852/Manufacturing-algorithm-portfolio/tree/817852a5ef62368e19c47efd99b89d7a8e1fc5e8/matlab_legacy)為準。
 
 
 [返回作品集首頁](../../README.md)
