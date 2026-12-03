@@ -21,7 +21,7 @@
 - [既有 Python 多目標最佳化工具](optimization/multi_objective_utils.py)
 - [既有 Python／FastAPI 拆裝研究應用](matlab/python-disassembly-web.md)
 
-上述 16 支直接收錄的 MATLAB 函式與兩支 Python 工具，其本作品集 Git blob 與 2026 年 1 月個人歷史 GitHub 儲存庫一致；並非此次重新生成。
+上述 MATLAB 函式與 Python 工具均源自 2026 年 1 月個人歷史 GitHub 儲存庫，並非此次重新生成。部分 MATLAB 檔案以便於閱讀的文字版本呈現，原始編碼與完整版本以歷史研究儲存庫為準。
 
 ## 個人桌面排程
 
