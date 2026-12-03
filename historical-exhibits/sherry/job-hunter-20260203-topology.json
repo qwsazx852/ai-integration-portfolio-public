@@ -1,0 +1,134 @@
+{
+  "source": "2026-02-03 historical n8n GitHub export; structural projection only (not directly importable)",
+  "source_commit": "7420fcb65bfc1563ebe6d2f007f3cbee1b047cc5",
+  "source_blob_sha": "775ee1a9772636b9bf284b2f12f253c52a4c09a2",
+  "node_count": 11,
+  "directed_edge_count": 10,
+  "fields_excluded": [
+    "node names",
+    "parameters",
+    "credentials",
+    "IDs",
+    "endpoints",
+    "data",
+    "prompts"
+  ],
+  "nodes": [
+    {
+      "id": "N01",
+      "type": "n8n-nodes-base.scheduleTrigger"
+    },
+    {
+      "id": "N02",
+      "type": "n8n-nodes-base.code"
+    },
+    {
+      "id": "N03",
+      "type": "n8n-nodes-base.httpRequest"
+    },
+    {
+      "id": "N04",
+      "type": "n8n-nodes-base.itemLists"
+    },
+    {
+      "id": "N05",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+    },
+    {
+      "id": "N06",
+      "type": "@n8n/n8n-nodes-langchain.agent"
+    },
+    {
+      "id": "N07",
+      "type": "n8n-nodes-base.code"
+    },
+    {
+      "id": "N08",
+      "type": "n8n-nodes-base.if"
+    },
+    {
+      "id": "N09",
+      "type": "@n8n/n8n-nodes-langchain.agent"
+    },
+    {
+      "id": "N10",
+      "type": "n8n-nodes-base.code"
+    },
+    {
+      "id": "N11",
+      "type": "n8n-nodes-base.stickyNote"
+    }
+  ],
+  "edges": [
+    {
+      "from": "N01",
+      "to": "N02",
+      "port": "main",
+      "output_index": 0,
+      "input_index": 0
+    },
+    {
+      "from": "N02",
+      "to": "N03",
+      "port": "main",
+      "output_index": 0,
+      "input_index": 0
+    },
+    {
+      "from": "N03",
+      "to": "N04",
+      "port": "main",
+      "output_index": 0,
+      "input_index": 0
+    },
+    {
+      "from": "N04",
+      "to": "N06",
+      "port": "main",
+      "output_index": 0,
+      "input_index": 0
+    },
+    {
+      "from": "N05",
+      "to": "N06",
+      "port": "ai_languageModel",
+      "output_index": 0,
+      "input_index": 0
+    },
+    {
+      "from": "N05",
+      "to": "N09",
+      "port": "ai_languageModel",
+      "output_index": 0,
+      "input_index": 0
+    },
+    {
+      "from": "N06",
+      "to": "N07",
+      "port": "main",
+      "output_index": 0,
+      "input_index": 0
+    },
+    {
+      "from": "N07",
+      "to": "N08",
+      "port": "main",
+      "output_index": 0,
+      "input_index": 0
+    },
+    {
+      "from": "N08",
+      "to": "N09",
+      "port": "main",
+      "output_index": 0,
+      "input_index": 0
+    },
+    {
+      "from": "N09",
+      "to": "N10",
+      "port": "main",
+      "output_index": 0,
+      "input_index": 0
+    }
+  ]
+}

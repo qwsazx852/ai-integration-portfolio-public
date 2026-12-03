@@ -1,0 +1,1843 @@
+{
+  "source": "2026-01-31 local n8n database snapshot; read-only metadata projection",
+  "fields_excluded": [
+    "credentials",
+    "node parameter values except generic operation enums",
+    "workflow ids",
+    "execution input/output",
+    "personal data",
+    "endpoints",
+    "prompts"
+  ],
+  "workflows": [
+    {
+      "workflow": "Sherry 文字助理",
+      "snapshot_active": false,
+      "created": "2026-01-21",
+      "updated": "2026-01-29",
+      "nodes": [
+        {
+          "id": "N01",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+        },
+        {
+          "id": "N02",
+          "type": "@n8n/n8n-nodes-langchain.agent"
+        },
+        {
+          "id": "N03",
+          "type": "@n8n/n8n-nodes-langchain.toolWikipedia"
+        },
+        {
+          "id": "N04",
+          "type": "@n8n/n8n-nodes-langchain.toolCalculator"
+        },
+        {
+          "id": "N05",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N06",
+          "type": "n8n-nodes-base.dateTime"
+        },
+        {
+          "id": "N07",
+          "type": "n8n-nodes-base.googleCalendarTool"
+        },
+        {
+          "id": "N08",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N09",
+          "type": "n8n-nodes-base.googleSheetsTool"
+        },
+        {
+          "id": "N10",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessaging"
+        },
+        {
+          "id": "N11",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingTrigger"
+        },
+        {
+          "id": "N12",
+          "type": "n8n-nodes-base.if"
+        },
+        {
+          "id": "N13",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingData"
+        },
+        {
+          "id": "N14",
+          "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow"
+        },
+        {
+          "id": "N15",
+          "type": "n8n-nodes-base.merge"
+        },
+        {
+          "id": "N16",
+          "type": "@n8n/n8n-nodes-langchain.toolCode"
+        },
+        {
+          "id": "N17",
+          "type": "n8n-nodes-base.httpRequestTool"
+        },
+        {
+          "id": "N18",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGroq"
+        },
+        {
+          "id": "N19",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N20",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+        },
+        {
+          "id": "N21",
+          "type": "n8n-nodes-base.googleCalendarTool"
+        },
+        {
+          "id": "N22",
+          "type": "n8n-nodes-base.googleCalendarTool",
+          "operation": "getAll"
+        },
+        {
+          "id": "N23",
+          "type": "n8n-nodes-base.googleCalendarTool",
+          "operation": "update"
+        },
+        {
+          "id": "N24",
+          "type": "n8n-nodes-base.googleCalendarTool",
+          "operation": "delete"
+        },
+        {
+          "id": "N25",
+          "type": "@n8n/n8n-nodes-langchain.agentTool"
+        },
+        {
+          "id": "N26",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N27",
+          "type": "@n8n/n8n-nodes-langchain.toolWorkflow"
+        },
+        {
+          "id": "N28",
+          "type": "@n8n/n8n-nodes-langchain.toolWorkflow"
+        },
+        {
+          "id": "N29",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N30",
+          "type": "n8n-nodes-base.executeWorkflowTrigger"
+        },
+        {
+          "id": "N31",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N32",
+          "type": "n8n-nodes-base.googleSheets"
+        },
+        {
+          "id": "N33",
+          "type": "n8n-nodes-base.code"
+        },
+        {
+          "id": "N34",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N35",
+          "type": "n8n-nodes-base.stickyNote"
+        }
+      ],
+      "edges": [
+        {
+          "from": "N01",
+          "to": "N02",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N02",
+          "to": "N15",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N02",
+          "to": "N15",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 1
+        },
+        {
+          "from": "N03",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N04",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N05",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N06",
+          "to": "N02",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N08",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N09",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N11",
+          "to": "N12",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N12",
+          "to": "N13",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N12",
+          "to": "N06",
+          "port": "main",
+          "output_index": 1,
+          "input_index": 0
+        },
+        {
+          "from": "N13",
+          "to": "N06",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N14",
+          "to": "N02",
+          "port": "ai_memory",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N15",
+          "to": "N10",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N16",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N17",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N18",
+          "to": "N25",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N20",
+          "to": "N25",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 1
+        },
+        {
+          "from": "N21",
+          "to": "N25",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N22",
+          "to": "N25",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N23",
+          "to": "N25",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N24",
+          "to": "N25",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N25",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N27",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N28",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N29",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N30",
+          "to": "N32",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N32",
+          "to": "N33",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        }
+      ],
+      "execution_status_counts": {
+        "error": 42,
+        "success": 335
+      },
+      "first_execution_date": "2026-01-21",
+      "last_execution_date": "2026-01-27"
+    },
+    {
+      "workflow": "長期記憶讀取工具",
+      "snapshot_active": true,
+      "created": "2026-01-21",
+      "updated": "2026-01-25",
+      "nodes": [
+        {
+          "id": "N01",
+          "type": "n8n-nodes-base.executeWorkflowTrigger"
+        },
+        {
+          "id": "N02",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N03",
+          "type": "n8n-nodes-base.googleSheets"
+        },
+        {
+          "id": "N04",
+          "type": "n8n-nodes-base.code"
+        }
+      ],
+      "edges": [
+        {
+          "from": "N01",
+          "to": "N03",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N03",
+          "to": "N04",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        }
+      ],
+      "execution_status_counts": {
+        "success": 46
+      },
+      "first_execution_date": "2026-01-25",
+      "last_execution_date": "2026-01-30"
+    },
+    {
+      "workflow": "排班工作流原型",
+      "snapshot_active": false,
+      "created": "2026-01-21",
+      "updated": "2026-01-25",
+      "nodes": [
+        {
+          "id": "N01",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+        },
+        {
+          "id": "N02",
+          "type": "@n8n/n8n-nodes-langchain.agent"
+        },
+        {
+          "id": "N03",
+          "type": "@n8n/n8n-nodes-langchain.toolWikipedia"
+        },
+        {
+          "id": "N04",
+          "type": "@n8n/n8n-nodes-langchain.toolCalculator"
+        },
+        {
+          "id": "N05",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N06",
+          "type": "n8n-nodes-base.dateTime"
+        },
+        {
+          "id": "N07",
+          "type": "n8n-nodes-base.googleCalendarTool"
+        },
+        {
+          "id": "N08",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N09",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N10",
+          "type": "n8n-nodes-base.googleSheetsTool"
+        },
+        {
+          "id": "N11",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessaging"
+        },
+        {
+          "id": "N12",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingTrigger"
+        },
+        {
+          "id": "N13",
+          "type": "n8n-nodes-base.if"
+        },
+        {
+          "id": "N14",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingData"
+        },
+        {
+          "id": "N15",
+          "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow"
+        },
+        {
+          "id": "N16",
+          "type": "n8n-nodes-base.merge"
+        },
+        {
+          "id": "N17",
+          "type": "n8n-nodes-base.httpRequest"
+        },
+        {
+          "id": "N18",
+          "type": "n8n-nodes-base.googleSheets",
+          "operation": "append"
+        },
+        {
+          "id": "N19",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingTrigger"
+        },
+        {
+          "id": "N20",
+          "type": "n8n-nodes-base.dateTime"
+        },
+        {
+          "id": "N21",
+          "type": "@n8n/n8n-nodes-langchain.agent"
+        },
+        {
+          "id": "N22",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+        },
+        {
+          "id": "N23",
+          "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow"
+        },
+        {
+          "id": "N24",
+          "type": "@n8n/n8n-nodes-langchain.toolCalculator"
+        },
+        {
+          "id": "N25",
+          "type": "n8n-nodes-base.googleSheets"
+        },
+        {
+          "id": "N26",
+          "type": "n8n-nodes-base.set"
+        },
+        {
+          "id": "N27",
+          "type": "n8n-nodes-base.googleSheets",
+          "operation": "update"
+        },
+        {
+          "id": "N28",
+          "type": "n8n-nodes-base.code"
+        },
+        {
+          "id": "N29",
+          "type": "n8n-nodes-base.httpRequest"
+        },
+        {
+          "id": "N30",
+          "type": "n8n-nodes-base.googleSheetsTool"
+        },
+        {
+          "id": "N31",
+          "type": "n8n-nodes-base.manualTrigger"
+        },
+        {
+          "id": "N32",
+          "type": "@n8n/n8n-nodes-langchain.chatTrigger"
+        },
+        {
+          "id": "N33",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+        },
+        {
+          "id": "N34",
+          "type": "@n8n/n8n-nodes-langchain.agent"
+        },
+        {
+          "id": "N35",
+          "type": "n8n-nodes-base.dateTime"
+        },
+        {
+          "id": "N36",
+          "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow"
+        },
+        {
+          "id": "N37",
+          "type": "n8n-nodes-base.code"
+        },
+        {
+          "id": "N38",
+          "type": "@n8n/n8n-nodes-langchain.toolWorkflow"
+        }
+      ],
+      "edges": [
+        {
+          "from": "N01",
+          "to": "N02",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N02",
+          "to": "N16",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N02",
+          "to": "N16",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 1
+        },
+        {
+          "from": "N03",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N04",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N05",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N06",
+          "to": "N02",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N07",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N09",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N10",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N12",
+          "to": "N13",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N13",
+          "to": "N14",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N13",
+          "to": "N06",
+          "port": "main",
+          "output_index": 1,
+          "input_index": 0
+        },
+        {
+          "from": "N14",
+          "to": "N06",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N15",
+          "to": "N02",
+          "port": "ai_memory",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N16",
+          "to": "N11",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N17",
+          "to": "N37",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N19",
+          "to": "N20",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N20",
+          "to": "N21",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N22",
+          "to": "N21",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N23",
+          "to": "N21",
+          "port": "ai_memory",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N24",
+          "to": "N21",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N26",
+          "to": "N25",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N25",
+          "to": "N28",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N28",
+          "to": "N29",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N28",
+          "to": "N27",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N30",
+          "to": "N21",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N31",
+          "to": "N17",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N33",
+          "to": "N34",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N35",
+          "to": "N34",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N36",
+          "to": "N34",
+          "port": "ai_memory",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N32",
+          "to": "N35",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N37",
+          "to": "N18",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N38",
+          "to": "N34",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        }
+      ],
+      "execution_status_counts": {
+        "error": 24,
+        "success": 101
+      },
+      "first_execution_date": "2026-01-21",
+      "last_execution_date": "2026-01-25"
+    },
+    {
+      "workflow": "排班更新子流程",
+      "snapshot_active": true,
+      "created": "2026-01-25",
+      "updated": "2026-01-25",
+      "nodes": [
+        {
+          "id": "N01",
+          "type": "n8n-nodes-base.executeWorkflowTrigger"
+        },
+        {
+          "id": "N02",
+          "type": "n8n-nodes-base.httpRequest"
+        },
+        {
+          "id": "N03",
+          "type": "n8n-nodes-base.googleSheets",
+          "operation": "append"
+        },
+        {
+          "id": "N04",
+          "type": "n8n-nodes-base.code"
+        }
+      ],
+      "edges": [
+        {
+          "from": "N01",
+          "to": "N02",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N02",
+          "to": "N04",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N04",
+          "to": "N03",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        }
+      ],
+      "execution_status_counts": {
+        "success": 5
+      },
+      "first_execution_date": "2026-01-25",
+      "last_execution_date": "2026-01-25"
+    },
+    {
+      "workflow": "Sherry 語音助理",
+      "snapshot_active": false,
+      "created": "2026-01-27",
+      "updated": "2026-01-30",
+      "nodes": [
+        {
+          "id": "N01",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+        },
+        {
+          "id": "N02",
+          "type": "@n8n/n8n-nodes-langchain.agent"
+        },
+        {
+          "id": "N03",
+          "type": "@n8n/n8n-nodes-langchain.toolWikipedia"
+        },
+        {
+          "id": "N04",
+          "type": "@n8n/n8n-nodes-langchain.toolCalculator"
+        },
+        {
+          "id": "N05",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N06",
+          "type": "n8n-nodes-base.dateTime"
+        },
+        {
+          "id": "N07",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N08",
+          "type": "n8n-nodes-base.googleSheetsTool"
+        },
+        {
+          "id": "N09",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingTrigger"
+        },
+        {
+          "id": "N10",
+          "type": "n8n-nodes-base.if"
+        },
+        {
+          "id": "N11",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingData"
+        },
+        {
+          "id": "N12",
+          "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow"
+        },
+        {
+          "id": "N13",
+          "type": "n8n-nodes-base.merge"
+        },
+        {
+          "id": "N14",
+          "type": "@n8n/n8n-nodes-langchain.toolCode"
+        },
+        {
+          "id": "N15",
+          "type": "n8n-nodes-base.httpRequestTool"
+        },
+        {
+          "id": "N16",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGroq"
+        },
+        {
+          "id": "N17",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N18",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+        },
+        {
+          "id": "N19",
+          "type": "n8n-nodes-base.googleCalendarTool"
+        },
+        {
+          "id": "N20",
+          "type": "n8n-nodes-base.googleCalendarTool",
+          "operation": "getAll"
+        },
+        {
+          "id": "N21",
+          "type": "n8n-nodes-base.googleCalendarTool",
+          "operation": "update"
+        },
+        {
+          "id": "N22",
+          "type": "n8n-nodes-base.googleCalendarTool",
+          "operation": "delete"
+        },
+        {
+          "id": "N23",
+          "type": "@n8n/n8n-nodes-langchain.agentTool"
+        },
+        {
+          "id": "N24",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N25",
+          "type": "@n8n/n8n-nodes-langchain.toolWorkflow"
+        },
+        {
+          "id": "N26",
+          "type": "@n8n/n8n-nodes-langchain.toolWorkflow"
+        },
+        {
+          "id": "N27",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N28",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N29",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N30",
+          "type": "n8n-nodes-base.httpRequest"
+        },
+        {
+          "id": "N31",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N32",
+          "type": "n8n-nodes-base.httpRequest"
+        }
+      ],
+      "edges": [
+        {
+          "from": "N01",
+          "to": "N02",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N02",
+          "to": "N13",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N02",
+          "to": "N13",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 1
+        },
+        {
+          "from": "N02",
+          "to": "N30",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N03",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N04",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N05",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N06",
+          "to": "N02",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N07",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N08",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N09",
+          "to": "N10",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N10",
+          "to": "N11",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N10",
+          "to": "N06",
+          "port": "main",
+          "output_index": 1,
+          "input_index": 0
+        },
+        {
+          "from": "N11",
+          "to": "N06",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N12",
+          "to": "N02",
+          "port": "ai_memory",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N14",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N15",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N16",
+          "to": "N23",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N18",
+          "to": "N23",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 1
+        },
+        {
+          "from": "N19",
+          "to": "N23",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N20",
+          "to": "N23",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N21",
+          "to": "N23",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N22",
+          "to": "N23",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N23",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N25",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N26",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N27",
+          "to": "N02",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N30",
+          "to": "N32",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        }
+      ],
+      "execution_status_counts": {
+        "error": 22,
+        "success": 284
+      },
+      "first_execution_date": "2026-01-27",
+      "last_execution_date": "2026-01-30"
+    },
+    {
+      "workflow": "語音服務子流程",
+      "snapshot_active": true,
+      "created": "2026-01-27",
+      "updated": "2026-01-27",
+      "nodes": [
+        {
+          "id": "N01",
+          "type": "n8n-nodes-base.webhook"
+        },
+        {
+          "id": "N02",
+          "type": "n8n-nodes-base.readBinaryFile"
+        },
+        {
+          "id": "N03",
+          "type": "n8n-nodes-base.respondToWebhook"
+        },
+        {
+          "id": "N04",
+          "type": "n8n-nodes-base.httpRequest"
+        },
+        {
+          "id": "N05",
+          "type": "n8n-nodes-base.webhook"
+        },
+        {
+          "id": "N06",
+          "type": "n8n-nodes-base.respondToWebhook"
+        },
+        {
+          "id": "N07",
+          "type": "n8n-nodes-base.httpRequest"
+        },
+        {
+          "id": "N08",
+          "type": "n8n-nodes-base.httpRequest"
+        },
+        {
+          "id": "N09",
+          "type": "n8n-nodes-base.executeWorkflowTrigger"
+        }
+      ],
+      "edges": [
+        {
+          "from": "N01",
+          "to": "N02",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N02",
+          "to": "N03",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N04",
+          "to": "N06",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N05",
+          "to": "N04",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N07",
+          "to": "N08",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N09",
+          "to": "N07",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        }
+      ],
+      "execution_status_counts": {
+        "error": 8,
+        "success": 10
+      },
+      "first_execution_date": "2026-01-27",
+      "last_execution_date": "2026-01-27"
+    },
+    {
+      "workflow": "工作流備份",
+      "snapshot_active": true,
+      "created": "2026-01-29",
+      "updated": "2026-01-29",
+      "nodes": [
+        {
+          "id": "N01",
+          "type": "n8n-nodes-base.manualTrigger"
+        },
+        {
+          "id": "N02",
+          "type": "n8n-nodes-base.googleDrive"
+        },
+        {
+          "id": "N03",
+          "type": "n8n-nodes-base.n8n"
+        },
+        {
+          "id": "N04",
+          "type": "n8n-nodes-base.splitInBatches"
+        },
+        {
+          "id": "N05",
+          "type": "n8n-nodes-base.convertToFile"
+        },
+        {
+          "id": "N06",
+          "type": "n8n-nodes-base.googleDrive"
+        },
+        {
+          "id": "N07",
+          "type": "n8n-nodes-base.scheduleTrigger"
+        }
+      ],
+      "edges": [
+        {
+          "from": "N01",
+          "to": "N02",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N02",
+          "to": "N03",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N03",
+          "to": "N04",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N04",
+          "to": "N05",
+          "port": "main",
+          "output_index": 1,
+          "input_index": 0
+        },
+        {
+          "from": "N05",
+          "to": "N06",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N07",
+          "to": "N02",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N06",
+          "to": "N04",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        }
+      ],
+      "execution_status_counts": {
+        "error": 16,
+        "success": 11
+      },
+      "first_execution_date": "2026-01-29",
+      "last_execution_date": "2026-01-30"
+    },
+    {
+      "workflow": "Sherry Kokoro 語音整合",
+      "snapshot_active": true,
+      "created": "2026-01-30",
+      "updated": "2026-01-30",
+      "nodes": [
+        {
+          "id": "N01",
+          "type": "@n8n/n8n-nodes-langchain.agent"
+        },
+        {
+          "id": "N02",
+          "type": "n8n-nodes-base.writeBinaryFile"
+        },
+        {
+          "id": "N03",
+          "type": "n8n-nodes-base.httpRequest"
+        },
+        {
+          "id": "N04",
+          "type": "n8n-nodes-base.merge"
+        },
+        {
+          "id": "N05",
+          "type": "@n8n/n8n-nodes-langchain.chatTrigger"
+        },
+        {
+          "id": "N06",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+        },
+        {
+          "id": "N07",
+          "type": "n8n-nodes-base.httpRequest"
+        },
+        {
+          "id": "N08",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+        },
+        {
+          "id": "N09",
+          "type": "@n8n/n8n-nodes-langchain.toolWikipedia"
+        },
+        {
+          "id": "N10",
+          "type": "@n8n/n8n-nodes-langchain.toolCalculator"
+        },
+        {
+          "id": "N11",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N12",
+          "type": "n8n-nodes-base.dateTime"
+        },
+        {
+          "id": "N13",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N14",
+          "type": "n8n-nodes-base.googleSheetsTool"
+        },
+        {
+          "id": "N15",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingTrigger"
+        },
+        {
+          "id": "N16",
+          "type": "n8n-nodes-base.if"
+        },
+        {
+          "id": "N17",
+          "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingData"
+        },
+        {
+          "id": "N18",
+          "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow"
+        },
+        {
+          "id": "N19",
+          "type": "@n8n/n8n-nodes-langchain.toolCode"
+        },
+        {
+          "id": "N20",
+          "type": "n8n-nodes-base.httpRequestTool"
+        },
+        {
+          "id": "N21",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGroq"
+        },
+        {
+          "id": "N22",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N23",
+          "type": "n8n-nodes-base.googleCalendarTool"
+        },
+        {
+          "id": "N24",
+          "type": "n8n-nodes-base.googleCalendarTool",
+          "operation": "getAll"
+        },
+        {
+          "id": "N25",
+          "type": "n8n-nodes-base.googleCalendarTool",
+          "operation": "update"
+        },
+        {
+          "id": "N26",
+          "type": "n8n-nodes-base.googleCalendarTool",
+          "operation": "delete"
+        },
+        {
+          "id": "N27",
+          "type": "@n8n/n8n-nodes-langchain.agentTool"
+        },
+        {
+          "id": "N28",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N29",
+          "type": "@n8n/n8n-nodes-langchain.toolWorkflow"
+        },
+        {
+          "id": "N30",
+          "type": "@n8n/n8n-nodes-langchain.toolWorkflow"
+        },
+        {
+          "id": "N31",
+          "type": "n8n-nodes-base.googleSheetsTool",
+          "operation": "append"
+        },
+        {
+          "id": "N32",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N33",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N34",
+          "type": "n8n-nodes-base.stickyNote"
+        },
+        {
+          "id": "N35",
+          "type": "@n8n/n8n-nodes-langchain.agent"
+        },
+        {
+          "id": "N36",
+          "type": "n8n-nodes-base.merge"
+        },
+        {
+          "id": "N37",
+          "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+        },
+        {
+          "id": "N38",
+          "type": "n8n-nodes-base.httpRequest"
+        },
+        {
+          "id": "N39",
+          "type": "n8n-nodes-base.httpRequest"
+        }
+      ],
+      "edges": [
+        {
+          "from": "N01",
+          "to": "N04",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N01",
+          "to": "N04",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 1
+        },
+        {
+          "from": "N04",
+          "to": "N07",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N02",
+          "to": "N03",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N05",
+          "to": "N01",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N06",
+          "to": "N01",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N07",
+          "to": "N02",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N08",
+          "to": "N35",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N09",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N10",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N11",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N12",
+          "to": "N35",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N13",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N14",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N15",
+          "to": "N16",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N16",
+          "to": "N17",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N16",
+          "to": "N12",
+          "port": "main",
+          "output_index": 1,
+          "input_index": 0
+        },
+        {
+          "from": "N17",
+          "to": "N12",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N18",
+          "to": "N35",
+          "port": "ai_memory",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N19",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N20",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N21",
+          "to": "N27",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N23",
+          "to": "N27",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N24",
+          "to": "N27",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N25",
+          "to": "N27",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N26",
+          "to": "N27",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N27",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N29",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N30",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N31",
+          "to": "N35",
+          "port": "ai_tool",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N35",
+          "to": "N36",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N35",
+          "to": "N36",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 1
+        },
+        {
+          "from": "N35",
+          "to": "N39",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        },
+        {
+          "from": "N37",
+          "to": "N27",
+          "port": "ai_languageModel",
+          "output_index": 0,
+          "input_index": 1
+        },
+        {
+          "from": "N39",
+          "to": "N38",
+          "port": "main",
+          "output_index": 0,
+          "input_index": 0
+        }
+      ],
+      "execution_status_counts": {
+        "error": 2,
+        "success": 7
+      },
+      "first_execution_date": "2026-01-30",
+      "last_execution_date": "2026-01-30"
+    }
+  ]
+}

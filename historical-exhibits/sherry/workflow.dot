@@ -1,0 +1,38 @@
+digraph G {
+rankdir=LR; graph [bgcolor="#f3f6f8", pad=0.3, nodesep=0.27, ranksep=0.65, fontname="Arial", label="Existing n8n export - structural projection (configuration omitted)", labelloc=t, fontsize=19];
+node [shape=box, style="rounded,filled", color="#b6c9d5", fillcolor=white,fontname="Arial",fontsize=12];
+edge [color="#607d8b",fontname="Arial",fontsize=10];
+N1 [label="N1 | Gemini chat model"];
+N2 [label="N2 | Agent"];
+N3 [label="N3 | Wikipedia tool"];
+N4 [label="N4 | Calculator tool"];
+N5 [label="N5 | Sheets tool"];
+N6 [label="N6 | Date / time"];
+N7 [label="N7 | Calendar tool"];
+N9 [label="N9 | Sheets tool"];
+N10 [label="N10 | Sheets tool"];
+N11 [label="N11 | LINE response"];
+N12 [label="N12 | LINE trigger"];
+N13 [label="N13 | Condition"];
+N14 [label="N14 | LINE message data"];
+N15 [label="N15 | Window memory"];
+N16 [label="N16 | Merge"];
+N17 [label="N17 | Code tool"];
+N1 -> N2 [label="languageModel"];
+N2 -> N16 [label="main"];
+N2 -> N16 [label="main"];
+N3 -> N2 [label="tool"];
+N4 -> N2 [label="tool"];
+N5 -> N2 [label="tool"];
+N6 -> N2 [label="main"];
+N7 -> N2 [label="tool"];
+N9 -> N2 [label="tool"];
+N10 -> N2 [label="tool"];
+N12 -> N13 [label="main"];
+N13 -> N14 [label="main"];
+N13 -> N6 [label="main"];
+N14 -> N6 [label="main"];
+N15 -> N2 [label="memory"];
+N16 -> N11 [label="main"];
+N17 -> N2 [label="tool"];
+}

@@ -1,0 +1,160 @@
+{
+  "source": "Existing personal n8n workflow export; structural projection only",
+  "nodes": [
+    {
+      "id": "N1",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini"
+    },
+    {
+      "id": "N2",
+      "type": "@n8n/n8n-nodes-langchain.agent"
+    },
+    {
+      "id": "N3",
+      "type": "@n8n/n8n-nodes-langchain.toolWikipedia"
+    },
+    {
+      "id": "N4",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator"
+    },
+    {
+      "id": "N5",
+      "type": "n8n-nodes-base.googleSheetsTool"
+    },
+    {
+      "id": "N6",
+      "type": "n8n-nodes-base.dateTime"
+    },
+    {
+      "id": "N7",
+      "type": "n8n-nodes-base.googleCalendarTool"
+    },
+    {
+      "id": "N8",
+      "type": "n8n-nodes-base.stickyNote"
+    },
+    {
+      "id": "N9",
+      "type": "n8n-nodes-base.googleSheetsTool"
+    },
+    {
+      "id": "N10",
+      "type": "n8n-nodes-base.googleSheetsTool"
+    },
+    {
+      "id": "N11",
+      "type": "@aotoki/n8n-nodes-line-messaging.lineMessaging"
+    },
+    {
+      "id": "N12",
+      "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingTrigger"
+    },
+    {
+      "id": "N13",
+      "type": "n8n-nodes-base.if"
+    },
+    {
+      "id": "N14",
+      "type": "@aotoki/n8n-nodes-line-messaging.lineMessagingData"
+    },
+    {
+      "id": "N15",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow"
+    },
+    {
+      "id": "N16",
+      "type": "n8n-nodes-base.merge"
+    },
+    {
+      "id": "N17",
+      "type": "@n8n/n8n-nodes-langchain.toolCode"
+    }
+  ],
+  "edges": [
+    {
+      "from": "N1",
+      "to": "N2",
+      "port": "ai_languageModel"
+    },
+    {
+      "from": "N2",
+      "to": "N16",
+      "port": "main"
+    },
+    {
+      "from": "N2",
+      "to": "N16",
+      "port": "main"
+    },
+    {
+      "from": "N3",
+      "to": "N2",
+      "port": "ai_tool"
+    },
+    {
+      "from": "N4",
+      "to": "N2",
+      "port": "ai_tool"
+    },
+    {
+      "from": "N5",
+      "to": "N2",
+      "port": "ai_tool"
+    },
+    {
+      "from": "N6",
+      "to": "N2",
+      "port": "main"
+    },
+    {
+      "from": "N7",
+      "to": "N2",
+      "port": "ai_tool"
+    },
+    {
+      "from": "N9",
+      "to": "N2",
+      "port": "ai_tool"
+    },
+    {
+      "from": "N10",
+      "to": "N2",
+      "port": "ai_tool"
+    },
+    {
+      "from": "N12",
+      "to": "N13",
+      "port": "main"
+    },
+    {
+      "from": "N13",
+      "to": "N14",
+      "port": "main"
+    },
+    {
+      "from": "N13",
+      "to": "N6",
+      "port": "main"
+    },
+    {
+      "from": "N14",
+      "to": "N6",
+      "port": "main"
+    },
+    {
+      "from": "N15",
+      "to": "N2",
+      "port": "ai_memory"
+    },
+    {
+      "from": "N16",
+      "to": "N11",
+      "port": "main"
+    },
+    {
+      "from": "N17",
+      "to": "N2",
+      "port": "ai_tool"
+    }
+  ]
+}
